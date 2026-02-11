@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rack Visualizer — Datacenter Floor View</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- D3.js v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- jsPDF + svg2pdf for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.3/svg2pdf.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ─── Toolbar ─────────────────────────────────────────────────────── -->
+    <div id="toolbar">
+      <div class="app-title">🖥️ <span>BMGMT</span> RackViz</div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">View</span>
+        <select id="rack-selector" class="toolbar-select" title="Focus on rack">
+          <option value="all">All Racks</option>
+        </select>
+        <button id="btn-zoom-fit" class="toolbar-btn" title="Zoom to fit all racks">
+          <span class="btn-icon">⊞</span>
+          <span class="btn-text">Fit All</span>
+        </button>
+        <button id="btn-zoom-reset" class="toolbar-btn" title="Reset zoom to 100%">
+          <span class="btn-icon">↻</span>
+          <span class="btn-text">Reset</span>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Edit</span>
+        <button id="btn-edit-mode" class="toolbar-btn" title="Toggle drag &amp; drop editing">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-text">Edit: OFF</span>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Export</span>
+        <button id="btn-export-png" class="toolbar-btn" title="Export as PNG image">
+          <span class="btn-icon">🖼️</span>
+          <span class="btn-text">PNG</span>
+        </button>
+        <button id="btn-export-pdf" class="toolbar-btn" title="Export as PDF document">
+          <span class="btn-icon">📄</span>
+          <span class="btn-text">PDF</span>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <div class="toolbar-group">
+        <span class="toolbar-label">Panels</span>
+        <button id="btn-history" class="toolbar-btn" title="Toggle status history panel">
+          <span class="btn-icon">📋</span>
+          <span class="btn-text">History</span>
+        </button>
+        <button id="btn-alerts" class="toolbar-btn" title="Toggle alert log">
+          <span class="btn-icon">🔔</span>
+          <span class="btn-text">Alerts</span>
+        </button>
+      </div>
+
+      <div class="toolbar-spacer"></div>
+
+      <div class="toolbar-group">
+        <button id="btn-reset-data" class="toolbar-btn btn-danger" title="Reset all changes to original data">
+          <span class="btn-icon">🗑️</span>
+          <span class="btn-text">Reset Data</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── Main Area ───────────────────────────────────────────────────── -->
+    <div id="main-area">
+      <!-- SVG viewport -->
+      <div id="viewport"></div>
+
+      <!-- History Panel (right sidebar) -->
+      <div id="history-panel" class="side-panel">
+        <div class="panel-header">
+          <span class="panel-title">📋 Status History</span>
+          <button class="panel-close" onclick="document.getElementById('history-panel').classList.remove('visible'); document.getElementById('btn-history').classList.remove('active');">&times;</button>
+        </div>
+        <div class="panel-body">
+          <div class="history-content">
+            <p class="history-empty">Click on a server to view its status history</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert Log Panel (right sidebar) -->
+      <div id="alert-log-panel" class="side-panel">
+        <div class="panel-header">
+          <span class="panel-title">🔔 Alert Log</span>
+          <button class="panel-close" onclick="document.getElementById('alert-log-panel').classList.remove('visible'); document.getElementById('btn-alerts').classList.remove('active');">&times;</button>
+        </div>
+        <div class="panel-body">
+          <div class="alert-log-entries">
+            <p class="history-empty">No alerts yet. Status changes and server moves will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tooltip (absolutely positioned, hidden by default) -->
+    <div id="tooltip" class="tooltip" style="opacity: 0; left: -9999px;"></div>
+
+    <!-- Context Menu -->
+    <div id="context-menu"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="notifications"></div>
+
+  </div>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

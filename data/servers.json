@@ -1,0 +1,345 @@
+{
+  "datacenter": {
+    "name": "DC-East-01",
+    "location": "New York, NY",
+    "rows": 2,
+    "cols": 3
+  },
+  "racks": [
+    {
+      "id": "rack-A1",
+      "label": "Rack A1",
+      "row": 0,
+      "col": 0,
+      "totalU": 42,
+      "servers": [
+        {
+          "id": "srv-001",
+          "name": "web-prod-01",
+          "startU": 1,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Web Server",
+          "cpu": 45,
+          "memory": 72,
+          "ip": "10.0.1.10",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "Primary web frontend",
+          "history": [
+            { "timestamp": "2026-01-15T08:00:00Z", "fromStatus": "maintenance", "toStatus": "online", "user": "admin" },
+            { "timestamp": "2026-01-10T14:30:00Z", "fromStatus": "offline", "toStatus": "maintenance", "user": "admin" }
+          ]
+        },
+        {
+          "id": "srv-002",
+          "name": "web-prod-02",
+          "startU": 3,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Web Server",
+          "cpu": 38,
+          "memory": 65,
+          "ip": "10.0.1.11",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "Secondary web frontend",
+          "history": [
+            { "timestamp": "2026-02-01T10:00:00Z", "fromStatus": "offline", "toStatus": "online", "user": "admin" }
+          ]
+        },
+        {
+          "id": "srv-003",
+          "name": "db-master-01",
+          "startU": 6,
+          "sizeU": 4,
+          "status": "online",
+          "type": "Database Server",
+          "cpu": 78,
+          "memory": 89,
+          "ip": "10.0.1.20",
+          "os": "RHEL 9.3",
+          "owner": "DBA Team",
+          "notes": "PostgreSQL primary node - critical",
+          "history": []
+        },
+        {
+          "id": "srv-004",
+          "name": "db-replica-01",
+          "startU": 10,
+          "sizeU": 4,
+          "status": "online",
+          "type": "Database Server",
+          "cpu": 52,
+          "memory": 74,
+          "ip": "10.0.1.21",
+          "os": "RHEL 9.3",
+          "owner": "DBA Team",
+          "notes": "PostgreSQL read replica",
+          "history": []
+        },
+        {
+          "id": "srv-005",
+          "name": "cache-01",
+          "startU": 15,
+          "sizeU": 1,
+          "status": "warning",
+          "type": "Cache Server",
+          "cpu": 92,
+          "memory": 95,
+          "ip": "10.0.1.30",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "Redis cluster node - high memory usage",
+          "history": [
+            { "timestamp": "2026-02-10T16:45:00Z", "fromStatus": "online", "toStatus": "warning", "user": "system" }
+          ]
+        },
+        {
+          "id": "srv-006",
+          "name": "monitor-01",
+          "startU": 20,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Monitoring",
+          "cpu": 25,
+          "memory": 48,
+          "ip": "10.0.1.40",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "SRE Team",
+          "notes": "Prometheus + Grafana stack",
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "rack-A2",
+      "label": "Rack A2",
+      "row": 0,
+      "col": 1,
+      "totalU": 42,
+      "servers": [
+        {
+          "id": "srv-007",
+          "name": "api-prod-01",
+          "startU": 1,
+          "sizeU": 2,
+          "status": "online",
+          "type": "API Server",
+          "cpu": 55,
+          "memory": 60,
+          "ip": "10.0.2.10",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Backend Team",
+          "notes": "REST API gateway",
+          "history": []
+        },
+        {
+          "id": "srv-008",
+          "name": "api-prod-02",
+          "startU": 3,
+          "sizeU": 2,
+          "status": "offline",
+          "type": "API Server",
+          "cpu": 0,
+          "memory": 0,
+          "ip": "10.0.2.11",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Backend Team",
+          "notes": "Scheduled for hardware replacement",
+          "history": [
+            { "timestamp": "2026-02-09T09:00:00Z", "fromStatus": "warning", "toStatus": "offline", "user": "admin" },
+            { "timestamp": "2026-02-08T22:15:00Z", "fromStatus": "online", "toStatus": "warning", "user": "system" }
+          ]
+        },
+        {
+          "id": "srv-009",
+          "name": "worker-01",
+          "startU": 6,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Worker Node",
+          "cpu": 68,
+          "memory": 55,
+          "ip": "10.0.2.20",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Backend Team",
+          "notes": "Background job processing",
+          "history": []
+        },
+        {
+          "id": "srv-010",
+          "name": "worker-02",
+          "startU": 8,
+          "sizeU": 2,
+          "status": "maintenance",
+          "type": "Worker Node",
+          "cpu": 0,
+          "memory": 0,
+          "ip": "10.0.2.21",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Backend Team",
+          "notes": "Kernel update in progress",
+          "history": [
+            { "timestamp": "2026-02-11T06:00:00Z", "fromStatus": "online", "toStatus": "maintenance", "user": "admin" }
+          ]
+        },
+        {
+          "id": "srv-011",
+          "name": "storage-nas-01",
+          "startU": 12,
+          "sizeU": 4,
+          "status": "online",
+          "type": "Storage",
+          "cpu": 15,
+          "memory": 30,
+          "ip": "10.0.2.30",
+          "os": "TrueNAS SCALE",
+          "owner": "Infrastructure Team",
+          "notes": "Primary NAS - 96TB raw capacity",
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "rack-B1",
+      "label": "Rack B1",
+      "row": 1,
+      "col": 0,
+      "totalU": 42,
+      "servers": [
+        {
+          "id": "srv-012",
+          "name": "k8s-master-01",
+          "startU": 1,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Kubernetes Master",
+          "cpu": 35,
+          "memory": 42,
+          "ip": "10.0.3.10",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "K8s control plane node 1",
+          "history": []
+        },
+        {
+          "id": "srv-013",
+          "name": "k8s-worker-01",
+          "startU": 3,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Kubernetes Worker",
+          "cpu": 72,
+          "memory": 80,
+          "ip": "10.0.3.20",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "K8s worker node 1 - production pods",
+          "history": []
+        },
+        {
+          "id": "srv-014",
+          "name": "k8s-worker-02",
+          "startU": 5,
+          "sizeU": 2,
+          "status": "warning",
+          "type": "Kubernetes Worker",
+          "cpu": 88,
+          "memory": 91,
+          "ip": "10.0.3.21",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Platform Team",
+          "notes": "High resource usage - pod eviction risk",
+          "history": [
+            { "timestamp": "2026-02-11T02:30:00Z", "fromStatus": "online", "toStatus": "warning", "user": "system" }
+          ]
+        },
+        {
+          "id": "srv-015",
+          "name": "backup-01",
+          "startU": 10,
+          "sizeU": 4,
+          "status": "online",
+          "type": "Backup Server",
+          "cpu": 20,
+          "memory": 35,
+          "ip": "10.0.3.40",
+          "os": "Debian 12",
+          "owner": "Infrastructure Team",
+          "notes": "Veeam backup repository - 200TB",
+          "history": []
+        },
+        {
+          "id": "srv-016",
+          "name": "firewall-01",
+          "startU": 38,
+          "sizeU": 1,
+          "status": "online",
+          "type": "Firewall",
+          "cpu": 12,
+          "memory": 28,
+          "ip": "10.0.3.1",
+          "os": "pfSense 2.8",
+          "owner": "Security Team",
+          "notes": "Primary perimeter firewall",
+          "history": []
+        }
+      ]
+    },
+    {
+      "id": "rack-B2",
+      "label": "Rack B2",
+      "row": 1,
+      "col": 1,
+      "totalU": 42,
+      "servers": [
+        {
+          "id": "srv-017",
+          "name": "mail-01",
+          "startU": 1,
+          "sizeU": 2,
+          "status": "online",
+          "type": "Mail Server",
+          "cpu": 30,
+          "memory": 45,
+          "ip": "10.0.4.10",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "IT Team",
+          "notes": "Exchange relay / Postfix",
+          "history": []
+        },
+        {
+          "id": "srv-018",
+          "name": "dns-01",
+          "startU": 4,
+          "sizeU": 1,
+          "status": "online",
+          "type": "DNS Server",
+          "cpu": 5,
+          "memory": 12,
+          "ip": "10.0.4.20",
+          "os": "Ubuntu 24.04 LTS",
+          "owner": "Infrastructure Team",
+          "notes": "Primary internal DNS",
+          "history": []
+        },
+        {
+          "id": "srv-019",
+          "name": "vpn-gateway",
+          "startU": 6,
+          "sizeU": 1,
+          "status": "online",
+          "type": "VPN Gateway",
+          "cpu": 18,
+          "memory": 22,
+          "ip": "10.0.4.30",
+          "os": "OpenBSD 7.5",
+          "owner": "Security Team",
+          "notes": "WireGuard VPN concentrator",
+          "history": []
+        }
+      ]
+    }
+  ]
+}
